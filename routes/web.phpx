@@ -1,0 +1,71 @@
+<?php
+
+use App\Http\Controllers\WidgetSettingsController;
+use Illuminate\Support\Facades\Route;
+use App\Jobs\SyncProductsJob;
+use App\Models\WidgetSettings;
+use Shopify\Auth\OAuth;
+use Shopify\Context;
+use Shopify\Utils;
+use App\Http\Controllers\ChatWidgetController;
+
+
+
+Route::get('/apps/chat-widget/config', [ChatWidgetController::class, 'config']);
+Route::post('/apps/chat-widget/track', [ChatWidgetController::class, 'track']);
+Route::post('/apps/chat-widget/ask', [ChatWidgetController::class, 'ask']);
+
+
+Route::get('/', [WidgetSettingsController::class, 'index']);
+Route::post('/settings', [WidgetSettingsController::class, 'update']);
+
+
+Route::get('/auth', function (\Illuminate\Http\Request $request) {
+    $shop = Utils::sanitizeShopDomain($request->query('shop', ''));
+
+    if (!$shop) {
+        return response('Missing shop parameter.', 400);
+    }
+
+    $authUrl = OAuth::begin($shop, '/auth/callback', false);
+
+    return redirect($authUrl);
+});
+
+Route::get('/auth/callback', function (\Illuminate\Http\Request $request) {
+    $session = OAuth::callback(
+        $request->cookies->all(),
+        $request->query->all(),
+    );
+
+    $host = $request->query('host');
+    $redirectUrl = $host
+        ? Utils::getEmbeddedAppUrl($host)
+        : 'https://' . $session->getShop() . '/admin/apps/' . Context::$API_KEY;
+
+    return redirect($redirectUrl);
+
+    
+});
+
+Route::post('/sync', function (\Illuminate\Http\Request $request) {
+    $shop = Utils::sanitizeShopDomain($request->input('shop', ''));
+    if (!$shop) {
+        return response()->json(['error' => 'Missing shop'], 400);
+    }
+
+    WidgetSettings::updateOrCreate(['shop' => $shop], ['sync_status' => 'processing']);
+    SyncProductsJob::dispatch($shop);
+
+    return response()->json(['status' => 'processing']);
+});
+
+Route::get('/sync/status', function (\Illuminate\Http\Request $request) {
+    $shop = Utils::sanitizeShopDomain($request->query('shop', ''));
+    $settings = WidgetSettings::where('shop', $shop)->first();
+
+    return response()->json([
+        'status' => $settings->sync_status ?? 'idle',
+        'last_synced_at' => $settings->last_synced_at,
+    ]);
+});

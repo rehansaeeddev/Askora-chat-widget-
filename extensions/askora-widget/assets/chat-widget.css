@@ -1,0 +1,419 @@
+#cw-root {
+  --cw-accent: #25d366;
+  all: initial;
+}
+
+#cw-root * {
+  box-sizing: border-box;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.cw-fab {
+  position: fixed;
+  bottom: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: var(--cw-accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.4);
+  z-index: 2147483000;
+  transition: transform 0.15s ease;
+}
+
+.cw-fab.cw-pos-right {
+  right: 20px;
+}
+
+.cw-fab.cw-pos-left {
+  left: 20px;
+}
+
+.cw-fab:hover {
+  transform: scale(1.06);
+}
+
+.cw-fab:active {
+  transform: scale(0.96);
+}
+
+.cw-fab svg {
+  width: 28px;
+  height: 28px;
+}
+
+.cw-fab .cw-icon-close {
+  display: none;
+}
+
+.cw-fab.cw-open .cw-icon-chat {
+  display: none;
+}
+
+.cw-fab.cw-open .cw-icon-close {
+  display: block;
+}
+
+.cw-panel {
+  position: fixed;
+  bottom: 88px;
+  width: 288px;
+  max-width: calc(100vw - 32px);
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  z-index: 2147483000;
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  transform-origin: bottom center;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.cw-panel.cw-pos-right {
+  right: 20px;
+}
+
+.cw-panel.cw-pos-left {
+  left: 20px;
+}
+
+.cw-panel.cw-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.cw-panel-head {
+  background: var(--cw-accent);
+  color: #fff;
+  padding: 16px 18px 18px;
+}
+
+.cw-panel-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.cw-panel-eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+  margin: 0;
+}
+
+.cw-status {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cw-panel-greeting {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.cw-panel-status-text {
+  font-size: 11.5px;
+  line-height: 1.4;
+  margin: 6px 0 0;
+  opacity: 0.9;
+}
+
+.cw-panel-body {
+  padding: 12px;
+}
+
+.cw-chat-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: none;
+  background: #f2f4f2;
+  color: #1a1a1a;
+  padding: 11px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.cw-chat-btn:hover {
+  background: #e7eae7;
+}
+
+.cw-chat-btn-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #5b6b63;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cw-chat-btn-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cw-fab,
+  .cw-panel {
+    transition: none;
+  }
+}
+/* ---- Askora AI Chat ---- */
+.askora-root {
+  all: initial;
+}
+.askora-root * {
+  box-sizing: border-box;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.askora-fab {
+  position: fixed;
+  bottom: 96px;
+  right: 20px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: none;
+  background: #1a1a1a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.4), 0 0 0 2px #fff,
+    0 0 0 5px #1a1a1a;
+  z-index: 2147483000;
+  transition: transform 0.15s ease;
+}
+.askora-pos-left .askora-fab {
+  right: auto;
+  left: 20px;
+}
+.askora-fab:hover {
+  transform: scale(1.06);
+}
+.askora-fab:active {
+  transform: scale(0.96);
+}
+.askora-fab-label {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.askora-panel {
+  position: fixed;
+  bottom: 176px;
+  right: 20px;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  height: 380px;
+  max-height: calc(100vh - 200px);
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  z-index: 2147483000;
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  transform-origin: bottom center;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  display: flex;
+  flex-direction: column;
+}
+.askora-pos-left .askora-panel {
+  right: auto;
+  left: 20px;
+}
+.askora-panel.askora-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.askora-head {
+  background: #1a1a1a;
+  color: #fff;
+  padding: 14px 16px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.askora-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+.askora-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.askora-msg {
+  max-width: 80%;
+  padding: 8px 11px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  white-space: pre-line;
+}
+.askora-msg-user {
+  align-self: flex-end;
+  background: #1a1a1a;
+  color: #fff;
+  border-bottom-right-radius: 2px;
+}
+.askora-msg-bot {
+  align-self: flex-start;
+  background: #f2f4f2;
+  color: #1a1a1a;
+  border-bottom-left-radius: 2px;
+}
+.askora-msg-agent {
+  align-self: flex-start;
+  background: #e3f1df;
+  color: #234f1c;
+  border-bottom-left-radius: 2px;
+}
+.askora-msg-agent-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 2px;
+  opacity: 0.75;
+}
+.askora-typing {
+  opacity: 0.6;
+  font-style: italic;
+}
+.askora-input-row {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+  border-top: 1px solid #eee;
+  flex-shrink: 0;
+}
+.askora-input {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  outline: none;
+}
+.askora-input:focus {
+  border-color: #1a1a1a;
+}
+.askora-send {
+  border: none;
+  background: #1a1a1a;
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.askora-send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  .askora-fab,
+  .askora-panel {
+    transition: none;
+  }
+}
+.askora-product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0 8px;
+}
+.askora-product-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-decoration: none;
+  color: #1a1a1a;
+  font-size: 12px;
+  transition: border-color 0.15s ease;
+}
+.askora-product-card:hover {
+  border-color: #1a1a1a;
+}
+.askora-product-image {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.askora-product-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+.askora-product-title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.askora-product-price {
+  color: #555;
+  white-space: nowrap;
+  margin-left: 8px;
+}
+.askora-quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 8px;
+}
+.askora-quick-reply {
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #1a1a1a;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.askora-quick-reply:hover {
+  border-color: #1a1a1a;
+  background: #f2f4f2;
+}

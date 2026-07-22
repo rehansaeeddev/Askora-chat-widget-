@@ -1,0 +1,16 @@
+{{ 'chat-widget.css' | asset_url | stylesheet_tag }}
+
+<div
+  id="cw-root"
+  data-shop="{{ shop.permanent_domain }}"
+  data-customer-email="{% if customer %}{{ customer.email }}{% endif %}"
+></div>
+
+<script src="{{ 'chat-widget.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Askora Chat Widget",
+  "target": "body"
+}
+{% endschema %}
